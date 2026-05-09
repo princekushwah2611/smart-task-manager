@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard – Smart Task Manager</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.6.1/socket.io.min.js"></script>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <h1>🗂️ Smart Task Manager</h1>
+    <div class="nav-right">
+      <span>👤 {{ username }}</span>
+      <button class="btn btn-danger" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <div class="container">
+
+    <!-- Analytics -->
+    <section class="analytics-grid" id="analytics-section">
+      <div class="stat-card"><div class="stat-number" id="total">0</div><div class="stat-label">Total Tasks</div></div>
+      <div class="stat-card completed"><div class="stat-number" id="completed">0</div><div class="stat-label">Completed</div></div>
+      <div class="stat-card pending"><div class="stat-number" id="pending">0</div><div class="stat-label">Pending</div></div>
+      <div class="stat-card inprogress"><div class="stat-number" id="inprogress">0</div><div class="stat-label">In Progress</div></div>
+      <div class="stat-card pct"><div class="stat-number" id="pct">0%</div><div class="stat-label">Completion</div></div>
+    </section>
+
+    <!-- Add Task Form -->
+    <section class="card form-card">
+      <h2>➕ Add New Task</h2>
+      <div class="form-row">
+        <input type="text" id="task-title" placeholder="Task title *" />
+        <select id="task-priority">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+        <select id="task-status">
+          <option value="pending" selected>Pending</option>
+          <option value="in_progress">In Progress</option>
+          <option value="completed">Completed</option>
+        </select>
+        <button class="btn btn-primary" onclick="addTask()">Add Task</button>
+      </div>
+      <textarea id="task-desc" placeholder="Description (optional)" rows="2"></textarea>
+    </section>
+
+    <!-- Task List -->
+    <section class="card">
+      <h2>📋 My Tasks</h2>
+      <div class="filter-row">
+        <select id="filter-status" onchange="filterTasks()">
+          <option value="all">All Status</option>
+          <option value="pending">Pending</option>
+          <option value="in_progress">In Progress</option>
+          <option value="completed">Completed</option>
+        </select>
+        <select id="filter-priority" onchange="filterTasks()">
+          <option value="all">All Priority</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+      </div>
+      <div id="task-list"></div>
+    </section>
+  </div>
+
+  <!-- Edit Modal -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <h2>✏️ Edit Task</h2>
+      <input type="hidden" id="edit-id"/>
+      <div class="form-group"><label>Title</label><input type="text" id="edit-title"/></div>
+      <div class="form-group"><label>Description</label><textarea id="edit-desc" rows="3"></textarea></div>
+      <div class="form-group">
+        <label>Priority</label>
+        <select id="edit-priority">
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Status</label>
+        <select id="edit-status">
+          <option value="pending">Pending</option>
+          <option value="in_progress">In Progress</option>
+          <option value="completed">Completed</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" onclick="saveEdit()">Save</button>
+        <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
